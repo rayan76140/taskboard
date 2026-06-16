@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stats — TaskBoard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="topbar-brand">
+        <span class="logo">⬡</span>
+        <span>TaskBoard</span>
+    </div>
+    <nav class="topbar-nav">
+        <a href="index.html">Board</a>
+        <a href="stats.html" class="active">Stats</a>
+    </nav>
+</header>
+
+<main class="container">
+    <h1 class="page-title">Statistics</h1>
+
+    <!-- Cards -->
+    <div class="stat-cards" id="stat-cards">
+        <div class="stat-card blue">
+            <div class="stat-val" id="s-total">—</div>
+            <div class="stat-lbl">Total Tasks</div>
+        </div>
+        <div class="stat-card yellow">
+            <div class="stat-val" id="s-todo">—</div>
+            <div class="stat-lbl">To Do</div>
+        </div>
+        <div class="stat-card orange">
+            <div class="stat-val" id="s-inprogress">—</div>
+            <div class="stat-lbl">In Progress</div>
+        </div>
+        <div class="stat-card green">
+            <div class="stat-val" id="s-done">—</div>
+            <div class="stat-lbl">Done</div>
+        </div>
+        <div class="stat-card red">
+            <div class="stat-val" id="s-high">—</div>
+            <div class="stat-lbl">High Priority</div>
+        </div>
+    </div>
+
+    <!-- Progress -->
+    <section class="stat-section">
+        <h2>Completion Rate</h2>
+        <div class="progress-wrap">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <div class="progress-label" id="progress-label">0%</div>
+    </section>
+
+    <!-- Status chart (CSS bars) -->
+    <section class="stat-section">
+        <h2>Tasks by Status</h2>
+        <div class="bar-chart" id="chart-status"></div>
+    </section>
+
+    <!-- Category list -->
+    <section class="stat-section">
+        <h2>Tasks by Category</h2>
+        <div class="cat-list" id="cat-list"></div>
+    </section>
+</main>
+
+<script src="js/api.js"></script>
+<script src="js/stats.js"></script>
+</body>
+</html>

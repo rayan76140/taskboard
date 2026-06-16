@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskBoard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ── Header ─────────────────────────────────────────────────────────────── -->
+<header class="topbar">
+    <div class="topbar-brand">
+        <span class="logo">⬡</span>
+        <span>TaskBoard</span>
+    </div>
+    <nav class="topbar-nav">
+        <a href="index.html" class="active">Board</a>
+        <a href="stats.html">Stats</a>
+    </nav>
+    <div class="topbar-actions">
+        <input type="text" id="search" placeholder="Search tasks..." class="search-input">
+        <button class="btn btn-primary" id="btn-new">+ New Task</button>
+    </div>
+</header>
+
+<!-- ── Filters ────────────────────────────────────────────────────────────── -->
+<div class="filter-bar">
+    <span class="filter-label">Priority:</span>
+    <button class="filter-btn active" data-priority="">All</button>
+    <button class="filter-btn" data-priority="high">🔴 High</button>
+    <button class="filter-btn" data-priority="medium">🟡 Medium</button>
+    <button class="filter-btn" data-priority="low">🟢 Low</button>
+</div>
+
+<!-- ── Kanban Board ───────────────────────────────────────────────────────── -->
+<main class="board">
+    <div class="column" id="col-todo">
+        <div class="column-header">
+            <span class="column-title">📋 To Do</span>
+            <span class="column-count" id="count-todo">0</span>
+        </div>
+        <div class="cards-container" id="cards-todo" data-status="todo"></div>
+    </div>
+
+    <div class="column" id="col-inprogress">
+        <div class="column-header">
+            <span class="column-title">⚙️ In Progress</span>
+            <span class="column-count" id="count-inprogress">0</span>
+        </div>
+        <div class="cards-container" id="cards-inprogress" data-status="inprogress"></div>
+    </div>
+
+    <div class="column" id="col-done">
+        <div class="column-header">
+            <span class="column-title">✅ Done</span>
+            <span class="column-count" id="count-done">0</span>
+        </div>
+        <div class="cards-container" id="cards-done" data-status="done"></div>
+    </div>
+</main>
+
+<!-- ── Modal: New / Edit Task ─────────────────────────────────────────────── -->
+<div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+        <div class="modal-header">
+            <h2 id="modal-title">New Task</h2>
+            <button class="modal-close" id="modal-close">✕</button>
+        </div>
+        <div class="modal-body">
+            <input type="hidden" id="task-id">
+            <div class="form-group">
+                <label>Title *</label>
+                <input type="text" id="task-title" placeholder="Task title...">
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea id="task-desc" rows="3" placeholder="Description..."></textarea>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="task-status">
+                        <option value="todo">To Do</option>
+                        <option value="inprogress">In Progress</option>
+                        <option value="done">Done</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Priority</label>
+                    <select id="task-priority">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <input type="text" id="task-category" placeholder="e.g. Réseau" value="General">
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-ghost" id="btn-cancel">Cancel</button>
+            <button class="btn btn-danger" id="btn-delete" style="display:none">Delete</button>
+            <button class="btn btn-primary" id="btn-save">Save</button>
+        </div>
+    </div>
+</div>
+
+<!-- ── Toast ──────────────────────────────────────────────────────────────── -->
+<div class="toast" id="toast"></div>
+
+<script src="js/api.js"></script>
+<script src="js/board.js"></script>
+</body>
+</html>
